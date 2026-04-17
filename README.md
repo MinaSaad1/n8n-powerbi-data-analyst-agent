@@ -6,7 +6,7 @@ Built as a LangChain Tools Agent using OpenRouter (Claude Sonnet 4.6 by default)
 
 ![n8n](https://img.shields.io/badge/n8n-template-EA4B71?logo=n8n) ![Power BI](https://img.shields.io/badge/Power_BI-REST_API-F2C811?logo=powerbi&logoColor=black) ![Claude](https://img.shields.io/badge/Claude-Sonnet_4.6-D97757) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-> Looking for the Postgres/Supabase version? [MinaSaad1/n8n-supabase-data-analyst-agent](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent)
+> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)** — see the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows. Sibling: [Supabase/Postgres Data Analyst](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent).
 
 ---
 
