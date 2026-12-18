@@ -4,7 +4,7 @@ How the Power BI agent works under the hood.
 
 ## High-level
 
-Same shape as the Supabase sibling: LangChain Tools Agent (ReAct loop), Postgres chat memory, tool-call fanout. The difference is everything beyond the agent itself, query language, auth, metadata model.
+Same shape as the Supabase sibling: LangChain Tools Agent (ReAct loop), Postgres chat memory, tool-call fanout. The difference is everything beyond the agent itself: query language, auth, metadata model.
 
 ```
 user message
@@ -51,7 +51,7 @@ EVALUATE UNION(
   SELECTCOLUMNS(INFO.MEASURES(), "kind", "measure", "name", [Name], "description", [Description])
 )
 ```
-Returns both object types in one flat result. `INFO.TABLES()` / `INFO.MEASURES()` are DAX data management views, no admin privileges needed, works on any dataset the SP can read.
+Returns both object types in one flat result. `INFO.TABLES()` / `INFO.MEASURES()` are DAX data management views. No admin privileges needed, and they work on any dataset the SP can read.
 
 ### 2. `get_table_columns` (HTTP Request Tool)
 ```dax
@@ -78,7 +78,7 @@ Flow: trigger → HTTP POST executeQueries → Code (flatten + cap).
 - **Future hook point:** audit logging, query rewriting, RLS impersonation all belong here.
 
 ### 4. `create_chart` (Tool Workflow → `[PBI Sub] Generate Chart from Data`)
-Identical pattern to the Supabase version, takes simple primitives (`chart_type`, `title`, `labels`, `series`), Code node assembles the Chart.js spec, HTTP to QuickChart. Full Chart.js config as one JSON string proved unreliable under memory pressure (parse errors ~5-10%).
+Identical pattern to the Supabase version: takes simple primitives (`chart_type`, `title`, `labels`, `series`), Code node assembles the Chart.js spec, HTTP to QuickChart. Full Chart.js config as one JSON string proved unreliable under memory pressure (parse errors ~5-10%).
 
 ### 5. `refresh_dataset` (HTTP Request Tool)
 ```
@@ -88,7 +88,7 @@ Body: {"notifyOption": "NoNotification"}
 Returns 202 Accepted if queued. The agent is instructed to call this ONLY on explicit user request.
 
 ### 6. `think` (Code tool)
-Scratchpad. Same rationale as Supabase version, forcing the model to verbalize reasoning improves tool-call accuracy.
+Scratchpad. Same rationale as Supabase version: forcing the model to verbalize reasoning improves tool-call accuracy.
 
 ## Auth flow
 

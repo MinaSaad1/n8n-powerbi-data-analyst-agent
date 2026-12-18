@@ -6,7 +6,7 @@ Built as a LangChain Tools Agent using OpenRouter (Claude Sonnet 4.6 by default)
 
 ![n8n](https://img.shields.io/badge/n8n-template-EA4B71?logo=n8n) ![Power BI](https://img.shields.io/badge/Power_BI-REST_API-F2C811?logo=powerbi&logoColor=black) ![Claude](https://img.shields.io/badge/Claude-Sonnet_4.6-D97757) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)**, see the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows. Sibling: [Supabase/Postgres Data Analyst](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent).
+> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)**. See the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows. Sibling: [Supabase/Postgres Data Analyst](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent).
 
 ---
 
@@ -141,7 +141,7 @@ Edit the **Config** node's `group_id` and `dataset_id`. Or make them dynamic by 
 
 - Chat URL is public by default: authenticate via embed + JWT
 - Service Principal has broad model access: scope to read-only via Power BI dataset permissions, not just workspace role
-- No RLS in DAX queries by default, implement via `impersonatedUserName` in `executeQueries` body + RLS roles on the dataset
+- No RLS in DAX queries by default. Implement via `impersonatedUserName` in `executeQueries` body + RLS roles on the dataset
 - `refresh_dataset` is a write op: gate behind stricter authorization
 
 See [docs/SECURITY.md](docs/SECURITY.md) for the layered hardening guide.
@@ -156,7 +156,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the layered hardening guide.
 
 ## License
 
-MIT: see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 ## Credits
 

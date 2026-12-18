@@ -50,7 +50,7 @@ The agent itself cannot bypass this. Power BI filters the rows server-side.
 
 - Don't use a tenant-admin Service Principal. Create one dedicated for this agent.
 - Add it only to the specific workspace(s) it needs. Never "Admin" on the whole tenant.
-- **Role:** Member for read-only dataset access. Contributor adds write perms on workspace items, only needed if `refresh_dataset` is enabled.
+- **Role:** Member for read-only dataset access. Contributor adds write perms on workspace items. Only needed if `refresh_dataset` is enabled.
 - Consider "Dataset-only" access if your Power BI tier supports it (Build permission on the dataset, nothing else on the workspace).
 
 ### Layer 4: Guard `refresh_dataset`
@@ -59,9 +59,9 @@ The agent itself cannot bypass this. Power BI filters the rows server-side.
 
 Options from weakest to strongest:
 - **Prompt-level:** system prompt requires explicit user consent. (Current default, not sufficient against injection.)
-- **Keyword gate:** add a regex check in the tool, only allow if the prompt contains `refresh now` literally.
+- **Keyword gate:** add a regex check in the tool. Only allow if the prompt contains `refresh now` literally.
 - **Second-factor confirm:** have the agent respond with a confirmation prompt and only call `refresh_dataset` after the user responds "yes, refresh". Requires an intermediate state node.
-- **Remove the tool entirely** for untrusted users, let admins trigger refreshes via a separate admin-only workflow.
+- **Remove the tool entirely** for untrusted users. Let admins trigger refreshes via a separate admin-only workflow.
 
 ### Layer 5: Rotate secrets; never commit them
 
@@ -92,7 +92,7 @@ If > 20, short-circuit and return a rate-limit message.
 Power BI throttles at 120 req/min per SP. Hundreds of concurrent chats will hit the cap.
 
 Mitigations:
-- **Cache metadata:** `list_tables_and_measures` output is stable across turns, cache it in Postgres keyed by `dataset_id`, refresh hourly. Saves 1 API call per conversation.
+- **Cache metadata:** `list_tables_and_measures` output is stable across turns. Cache it in Postgres keyed by `dataset_id` and refresh hourly. Saves 1 API call per conversation.
 - **Queue refresh requests:** don't call `/refreshes` more than once per N minutes per dataset.
 - **Multiple SPs:** for high-concurrency scenarios, round-robin across several Service Principals.
 
@@ -115,7 +115,7 @@ If matched, return a generic error and log.
 
 If implementing only some:
 
-1. **Layer 1** (authenticate the URL) and **Layer 2** (`impersonatedUserName` + RLS), without these, the agent is an open data exfil vector for authenticated Power BI users.
+1. **Layer 1** (authenticate the URL) and **Layer 2** (`impersonatedUserName` + RLS). Without these, the agent is an open data exfil vector for authenticated Power BI users.
 2. **Layer 4** (guard refresh): cheap to add, prevents obvious abuse.
 3. **Layer 3** (scoped SP): one-time setup cost, massive blast-radius reduction if keys leak.
 4. **Layers 5-9**: operational hygiene.
