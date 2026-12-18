@@ -49,7 +49,7 @@ Skip this step if your admin enables service principals tenant-wide.
 3. Add members → search by the app name (`n8n-powerbi-agent`) → role: **Member** or **Contributor**.
 4. Add.
 
-> For *read-only* agent behavior, consider using **Viewer** instead — but Viewer can't call `executeQueries` in many setups, so test first.
+> For *read-only* agent behavior, consider using **Viewer** instead, but Viewer can't call `executeQueries` in many setups, so test first.
 
 ## 6. Grab the workspace and dataset GUIDs
 

@@ -4,7 +4,7 @@ How the Power BI agent works under the hood.
 
 ## High-level
 
-Same shape as the Supabase sibling: LangChain Tools Agent (ReAct loop), Postgres chat memory, tool-call fanout. The difference is everything beyond the agent itself — query language, auth, metadata model.
+Same shape as the Supabase sibling: LangChain Tools Agent (ReAct loop), Postgres chat memory, tool-call fanout. The difference is everything beyond the agent itself, query language, auth, metadata model.
 
 ```
 user message
@@ -29,7 +29,7 @@ load memory (last 10 messages for this sessionId)
 ## Components
 
 ### Chat Trigger
-Same as Supabase version — hosted chat mode, `sessionId` key for memory isolation.
+Same as Supabase version: hosted chat mode, `sessionId` key for memory isolation.
 
 ### Config (Set node)
 Pinned `group_id` and `dataset_id` for the workspace + dataset the agent operates on. All tools reference these via `$('Config').item.json.group_id`. Swap values once, agent targets a new model.
@@ -51,7 +51,7 @@ EVALUATE UNION(
   SELECTCOLUMNS(INFO.MEASURES(), "kind", "measure", "name", [Name], "description", [Description])
 )
 ```
-Returns both object types in one flat result. `INFO.TABLES()` / `INFO.MEASURES()` are DAX data management views — no admin privileges needed, works on any dataset the SP can read.
+Returns both object types in one flat result. `INFO.TABLES()` / `INFO.MEASURES()` are DAX data management views, no admin privileges needed, works on any dataset the SP can read.
 
 ### 2. `get_table_columns` (HTTP Request Tool)
 ```dax
@@ -66,7 +66,7 @@ EVALUATE FILTER(
   [Table] = "<TableName from $fromAI>"
 )
 ```
-Parameterized via `$fromAI` — the agent picks which table to inspect.
+Parameterized via `$fromAI`: the agent picks which table to inspect.
 
 ### 3. `run_dax` (Tool Workflow → `[PBI Sub] Run DAX with Row Cap`)
 
@@ -78,7 +78,7 @@ Flow: trigger → HTTP POST executeQueries → Code (flatten + cap).
 - **Future hook point:** audit logging, query rewriting, RLS impersonation all belong here.
 
 ### 4. `create_chart` (Tool Workflow → `[PBI Sub] Generate Chart from Data`)
-Identical pattern to the Supabase version — takes simple primitives (`chart_type`, `title`, `labels`, `series`), Code node assembles the Chart.js spec, HTTP to QuickChart. Full Chart.js config as one JSON string proved unreliable under memory pressure (parse errors ~5-10%).
+Identical pattern to the Supabase version, takes simple primitives (`chart_type`, `title`, `labels`, `series`), Code node assembles the Chart.js spec, HTTP to QuickChart. Full Chart.js config as one JSON string proved unreliable under memory pressure (parse errors ~5-10%).
 
 ### 5. `refresh_dataset` (HTTP Request Tool)
 ```
@@ -88,7 +88,7 @@ Body: {"notifyOption": "NoNotification"}
 Returns 202 Accepted if queued. The agent is instructed to call this ONLY on explicit user request.
 
 ### 6. `think` (Code tool)
-Scratchpad. Same rationale as Supabase version — forcing the model to verbalize reasoning improves tool-call accuracy.
+Scratchpad. Same rationale as Supabase version, forcing the model to verbalize reasoning improves tool-call accuracy.
 
 ## Auth flow
 
@@ -111,7 +111,7 @@ n8n caches the access token automatically per credential and refreshes before ex
 
 ## DAX query patterns the agent uses
 
-### Aggregation (preferred — scales well)
+### Aggregation (preferred: scales well)
 ```dax
 EVALUATE
 SUMMARIZECOLUMNS(
@@ -175,5 +175,5 @@ Power BI REST API rate limits: 120 requests/minute/user (Service Principal count
 
 ## See also
 
-- [AZURE_AD_SETUP.md](AZURE_AD_SETUP.md) — service principal + tenant config
-- [SECURITY.md](SECURITY.md) — hardening for production
+- [AZURE_AD_SETUP.md](AZURE_AD_SETUP.md): service principal + tenant config
+- [SECURITY.md](SECURITY.md): hardening for production

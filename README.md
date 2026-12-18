@@ -1,24 +1,24 @@
 # n8n Power BI Data Analyst Agent
 
-A production-ready [n8n](https://n8n.io) workflow template that turns any [Power BI](https://powerbi.microsoft.com) semantic model into a **natural-language analytics chatbot**. Users ask questions in plain English — the agent writes DAX, runs it via the Power BI REST API, and returns answers with charts.
+A production-ready [n8n](https://n8n.io) workflow template that turns any [Power BI](https://powerbi.microsoft.com) semantic model into a **natural-language analytics chatbot**. Users ask questions in plain English, the agent writes DAX, runs it via the Power BI REST API, and returns answers with charts.
 
 Built as a LangChain Tools Agent using OpenRouter (Claude Sonnet 4.6 by default), QuickChart for visualizations, and Postgres Chat Memory for persistent conversations.
 
 ![n8n](https://img.shields.io/badge/n8n-template-EA4B71?logo=n8n) ![Power BI](https://img.shields.io/badge/Power_BI-REST_API-F2C811?logo=powerbi&logoColor=black) ![Claude](https://img.shields.io/badge/Claude-Sonnet_4.6-D97757) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)** — see the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows. Sibling: [Supabase/Postgres Data Analyst](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent).
+> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)**, see the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows. Sibling: [Supabase/Postgres Data Analyst](https://github.com/MinaSaad1/n8n-supabase-data-analyst-agent).
 
 ---
 
 ## What it does
 
-- **Chat interface** — hosted n8n chat URL or embeddable widget
-- **Model discovery** — queries `INFO.TABLES()` / `INFO.MEASURES()` / `INFO.COLUMNS()` so the agent never hallucinates names
-- **Safe DAX execution** — 200-row cap + `truncated` flag, response flattening strips `[Table].[Column]` brackets
-- **Measure-aware** — agent prefers existing measures over hand-rolled DAX (respects your semantic layer)
-- **Automatic chart generation** — bar / line / pie / doughnut / scatter via QuickChart.io
-- **Persistent memory** — follow-up questions work across turns
-- **Dataset refresh** — agent can trigger a refresh on explicit user request
+- **Chat interface**: hosted n8n chat URL or embeddable widget
+- **Model discovery**: queries `INFO.TABLES()` / `INFO.MEASURES()` / `INFO.COLUMNS()` so the agent never hallucinates names
+- **Safe DAX execution**: 200-row cap + `truncated` flag, response flattening strips `[Table].[Column]` brackets
+- **Measure-aware**: agent prefers existing measures over hand-rolled DAX (respects your semantic layer)
+- **Automatic chart generation**: bar / line / pie / doughnut / scatter via QuickChart.io
+- **Persistent memory**: follow-up questions work across turns
+- **Dataset refresh**: agent can trigger a refresh on explicit user request
 
 ## Architecture
 
@@ -53,9 +53,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a deep dive.
 ## Requirements
 
 - **n8n** ≥ 1.78 (self-hosted or cloud) with LangChain community nodes (included by default)
-- **Power BI Service** workspace with a published dataset — any license (free/Pro/Premium all work via REST API)
+- **Power BI Service** workspace with a published dataset, any license (free/Pro/Premium all work via REST API)
 - **Azure AD tenant** with permission to register apps
-- **OpenRouter** account — [get an API key](https://openrouter.ai/keys)
+- **OpenRouter** account: [get an API key](https://openrouter.ai/keys)
 - **Postgres** database for chat memory (can be the same Supabase/Neon/Railway instance you already have)
 
 ## Quickstart
@@ -93,14 +93,14 @@ After importing the main agent, open the `run_dax` and `create_chart` tool nodes
 | Credential | Attach to | Notes |
 |---|---|---|
 | **Microsoft OAuth2 API** | `list_tables_and_measures`, `get_table_columns`, `refresh_dataset`, AND `Run DAX via REST API` (inside the DAX sub-workflow) | Grant type = Client Credentials. Scope = `https://analysis.windows.net/powerbi/api/.default`. Client ID/secret from Azure AD. |
-| **OpenRouter API** | `OpenRouter Chat Model` | — |
+| **OpenRouter API** | `OpenRouter Chat Model` | - |
 | **Postgres** | `Postgres Chat Memory` | Writable. Uses `n8n_chat_histories` table. |
 
 ### 6. Configure workspace + dataset
 
 Open the main agent workflow → click the **Config** node → replace the two placeholders:
-- `group_id` — your Power BI workspace GUID (from the URL: `app.powerbi.com/groups/<GUID>/...`)
-- `dataset_id` — your dataset GUID (from Settings → Datasets → "This dataset is refreshed...")
+- `group_id`: your Power BI workspace GUID (from the URL: `app.powerbi.com/groups/<GUID>/...`)
+- `dataset_id`: your dataset GUID (from Settings → Datasets → "This dataset is refreshed...")
 
 ### 7. Activate & test
 
@@ -139,24 +139,24 @@ Edit the **Config** node's `group_id` and `dataset_id`. Or make them dynamic by 
 
 **This template is a starting point, not a hardened production deployment.** Concerns to address before exposing to untrusted users:
 
-- Chat URL is public by default — authenticate via embed + JWT
-- Service Principal has broad model access — scope to read-only via Power BI dataset permissions, not just workspace role
-- No RLS in DAX queries by default — implement via `impersonatedUserName` in `executeQueries` body + RLS roles on the dataset
-- `refresh_dataset` is a write op — gate behind stricter authorization
+- Chat URL is public by default: authenticate via embed + JWT
+- Service Principal has broad model access: scope to read-only via Power BI dataset permissions, not just workspace role
+- No RLS in DAX queries by default, implement via `impersonatedUserName` in `executeQueries` body + RLS roles on the dataset
+- `refresh_dataset` is a write op: gate behind stricter authorization
 
 See [docs/SECURITY.md](docs/SECURITY.md) for the layered hardening guide.
 
 ## Roadmap
 
-- [ ] Multi-dataset support — agent picks the right dataset from `INFO.DATABASES()`
-- [ ] `explain_measure` tool — returns the DAX expression + lineage for any measure
+- [ ] Multi-dataset support: agent picks the right dataset from `INFO.DATABASES()`
+- [ ] `explain_measure` tool: returns the DAX expression + lineage for any measure
 - [ ] XMLA endpoint support (Premium) for richer introspection
 - [ ] Streaming tool-call events to the chat UI
 - [ ] Scheduled PBI briefing companion workflow (KPI digest → email/Teams)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT: see [LICENSE](LICENSE).
 
 ## Credits
 
